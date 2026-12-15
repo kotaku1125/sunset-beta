@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182338">
+  <meta name="description" content="Enjoy every sunset. See today's sunset, a personal leave-by estimate, and an approximate golden hour in sunset." />
+  <title>sunset. — Enjoy every sunset.</title>
+  <link rel="icon" href="sunset-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="landscape" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="sunset. home">sunset<span>.</span></a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#experience">Experience</a>
+      <a href="#get-sunset">Web Beta</a>
+      <a href="#get-sunset">Mac</a>
+      <a class="nav-github" href="#github">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A quieter way to follow the day</p>
+        <h1 id="hero-title">Enjoy every<br><em>sunset.</em></h1>
+        <p class="hero-lede">See when the sun will set, when to set out for a place you choose, and when the evening light may begin.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-unavailable" data-link="webBeta" href="#get-sunset" aria-disabled="true">Open Web Beta ↗</a>
+          <a class="button button-glass button-unavailable" data-link="mac" href="#get-sunset" aria-disabled="true">Download Mac Beta 1 ↗</a>
+        </div>
+        <p class="availability"><span class="status-dot"></span> SUNSET Web Beta 1 · Mac Beta 1</p>
+      </div>
+
+      <div class="hero-visual" aria-label="A preview of the sunset interface">
+        <div class="preview-halo" aria-hidden="true"></div>
+        <article class="device-preview" aria-label="Interface preview using sample values">
+          <div class="device-screen">
+            <div class="preview-sky" aria-hidden="true"></div>
+            <div class="preview-content">
+              <div class="preview-topline"><span class="preview-brand">sunset.</span><span class="preview-location"><span aria-hidden="true">⌖</span> Tokyo</span><span class="preview-bell" aria-hidden="true">♧</span></div>
+              <div class="preview-time-label">SUNSET</div>
+              <div class="preview-time">18:42</div>
+              <div class="preview-remaining">2h 16m until sunset</div>
+              <div class="preview-departure">Leave by 18:12 <span>· 30 min estimated trip</span></div>
+              <div class="preview-golden">Approx. golden hour starts at 17:42</div>
+              <svg class="sun-path" viewBox="0 0 420 120" role="img" aria-label="Sun path preview">
+                <path class="sun-track-muted" d="M8 111 Q210 -70 412 111" />
+                <path class="sun-track" d="M8 111 Q210 -70 412 111" />
+                <circle class="sun-marker" cx="276" cy="39" r="6" />
+              </svg>
+              <div class="preview-stats"><div><span>Sunrise</span><b>05:12</b></div><div><span>Sunset</span><b>18:42</b></div><div><span>Daylight</span><b>13h 30m</b></div></div>
+              <div class="preview-cards">
+                <div class="preview-card weather-preview"><span class="weather-sun" aria-hidden="true">☼</span><span><b>21° <small>Partly cloudy</small></b><small>Feels like 20° · Wind 8 km/h</small></span></div>
+                <div class="preview-card home-preview"><span class="home-glyph" aria-hidden="true">⌂</span><span><b>Head home</b><small>Get directions</small></span><span class="preview-arrow" aria-hidden="true">↗</span></div>
+              </div>
+              <div class="preview-tabs" aria-hidden="true"><span class="selected">⌂<small>Home</small></span><span>⌖<small>Maps</small></span><span>⚙<small>Settings</small></span></div>
+            </div>
+          </div>
+        </article>
+        <p class="preview-caption">Interface preview · sample values</p>
+      </div>
+      <a class="scroll-cue" href="#experience"><span aria-hidden="true">↓</span> A quieter way to check the sky</a>
+    </section>
+
+    <section class="experience section-wrap" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <p class="eyebrow">Sunset at a glance</p>
+        <h2 id="experience-title">One small view<br>of the evening.</h2>
+        <p>Today's sunset time, a sun path that follows the clock, and the details that help you plan a little time outdoors.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-orbit"><span class="feature-icon orbit-icon" aria-hidden="true">◜</span><h3>Follow the changing sky</h3><p>The sun path follows the actual time of day. Sky color responds to the sun’s progress and current cloud cover.</p><span class="feature-number">01</span></article>
+        <article class="feature-card"><span class="feature-icon weather-icon" aria-hidden="true">☼</span><h3>Know the day’s light</h3><p>See sunrise, sunset, daylight, local conditions, and how much time remains before sunset.</p><span class="feature-number">02</span></article>
+        <article class="feature-card"><span class="feature-icon map-icon" aria-hidden="true">◷</span><h3>Leave on your time</h3><p>Set a destination and your own estimated trip duration to see a leave-by time. It does not use live traffic.</p><span class="feature-number">03</span></article>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">◈</span> Weather and sun times are provided by Open-Meteo. If current data cannot load, sunset. shows that instead of a live reading.</p>
+    </section>
+
+    <section class="platform-section iphone-section" id="leave-in-time" aria-labelledby="leave-title">
+      <div class="platform-copy">
+        <p class="eyebrow">Leave in time</p>
+        <h2 id="leave-title">A plan that starts<br>with your estimate.</h2>
+        <p>Save a school, workplace, or another destination. Choose how long you expect the trip to take, and sunset. works back from sunset to show an approximate time to leave.</p>
+        <p class="fine-print">This is based on the duration you enter. It is not a route calculation or live traffic arrival estimate.</p>
+      </div>
+      <div class="estimate-card" aria-label="Sample leave-by calculation">
+        <p class="eyebrow">Sample estimate · not live</p>
+        <div class="estimate-row"><span>Sunset</span><b>18:42</b></div>
+        <div class="estimate-row"><span>Your trip estimate</span><b>30 min</b></div>
+        <div class="estimate-result"><span>Leave by</span><b>18:12</b></div>
+        <p class="fine-print">Your actual leave-by time depends on the duration you enter.</p>
+      </div>
+    </section>
+
+    <section class="platform-section golden-section section-wrap" id="golden-hour" aria-labelledby="golden-title">
+      <div class="mac-orbit-art" aria-hidden="true"><div class="mac-glow"></div><div class="mac-orbit"></div><span class="mac-sun"></span><span class="mac-wordmark">sunset<span>.</span></span></div>
+      <div class="platform-copy">
+        <p class="eyebrow">Golden hour</p>
+        <h2 id="golden-title">A little space<br>for the warm light.</h2>
+        <p>sunset. marks an approximate golden-hour window beginning about 60 minutes before sunset, with an optional reminder when it starts.</p>
+        <p class="fine-print">It is a simple time-based guide, not a promise of exact photographic conditions or the light at your location.</p>
+      </div>
+    </section>
+
+    <section class="platform-section maps-section section-wrap" id="maps-reminders" aria-labelledby="maps-title">
+      <div class="platform-copy">
+        <p class="eyebrow">Maps and reminders</p>
+        <h2 id="maps-title">Your place.<br>Your way there.</h2>
+        <p>The Web Beta runs in your iPhone browser and can be added to your Home Screen. Place search uses Photon and the preview uses OpenStreetMap. The Mac app can open directions in Apple Maps or Google Maps.</p>
+        <p class="fine-print">Place names you search for are sent to Photon. The web prototype’s map preview uses OpenStreetMap data © OpenStreetMap contributors. Trip duration remains your estimate.</p>
+        <div class="release-detail"><span class="release-detail-icon" aria-hidden="true">◉</span><p><b>Reminders, when you want them</b><br>The Web Beta can request browser notifications for departure and approximate golden hour. Notifications may not arrive if Safari pauses or stops the page.</p></div>
+      </div>
+      <div class="map-card" aria-label="Illustrative map preview with sample place">
+        <div class="map-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="map-label map-label-one">PARK</span><span class="map-label map-label-two">RIVER WALK</span>
+        <span class="map-pin" aria-hidden="true"><i></i></span>
+        <span class="map-place">Saved destination <small>Sample map preview</small></span>
+      </div>
+    </section>
+
+    <section class="get-section section-wrap" id="get-sunset" aria-labelledby="get-title">
+      <div class="section-heading"><p class="eyebrow">Get SUNSET</p><h2 id="get-title">A little closer<br>to the evening.</h2><p>Open the Web Beta on iPhone and add it to your Home Screen, or download the Mac beta from GitHub Releases.</p></div>
+      <div class="distribution-grid">
+        <article class="distribution-card">
+          <p class="eyebrow">Web · Beta 1</p><h3>SUNSET Web Beta</h3><p data-web-status>Web Beta 1 runs in your browser; it is not an App Store release. On iPhone, open the site in Safari, use Share, then Add to Home Screen.</p>
+          <a class="button button-primary button-unavailable" data-link="webBeta" href="#get-sunset" aria-disabled="true">Open Web Beta</a>
+        </article>
+        <article class="distribution-card">
+          <p class="eyebrow">Mac · Beta 1</p><h3>Mac edition</h3><p data-mac-status>Mac Beta 1 is available as a ZIP from GitHub Releases.</p>
+          <a class="button button-glass button-unavailable" data-link="mac" href="#get-sunset" aria-disabled="true">Download Mac Beta 1</a>
+          <div class="release-detail release-detail-compact"><span class="release-detail-icon" aria-hidden="true">◉</span><p><b>Release details</b><br><span data-release-status>ZIP · macOS 27.2.1 or later · Ad hoc signed; no Developer ID signature · Not notarized.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="github-section section-wrap" id="github" aria-labelledby="github-title">
+      <div><p class="eyebrow">SUNSET on GitHub</p><h2 id="github-title">Keep an eye<br>on the project.</h2><p>Find the repository, its releases, and release notes here when the confirmed GitHub links are added.</p></div>
+      <div class="github-links">
+        <a class="github-link" data-link="repo" href="#github" aria-disabled="true"><span><b>Repository</b><small>Project source and information</small></span><span aria-hidden="true">↗</span></a>
+        <a class="github-link" data-link="releases" href="#github" aria-disabled="true"><span><b>GitHub Releases</b><small>All versions and release notes</small></span><span aria-hidden="true">↗</span></a>
+        <a class="github-link" data-link="latest" href="#github" aria-disabled="true"><span><b>Latest release</b><small>Most recent confirmed version</small></span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="wordmark footer-brand" href="#top">sunset<span>.</span></a><p>Enjoy every sunset.</p><a class="footer-top" href="#top">Back to top ↑</a><small class="photo-credit">Dusk photograph: Pexels · Loaded from the existing prototype image URL.</small></footer>
+  <div class="config-notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
