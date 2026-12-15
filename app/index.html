@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#687d9d">
-<meta name="description" content="SUNSET Web Beta 1. Follow the light and plan your return before sunset.">
-<title>sunset. — Web Beta 1</title>
+<meta name="description" content="SUNSET v7. Local sunsets, a considered return plan, and a sky that follows the day.">
+<title>sunset. — v7</title>
 <style>
 :root{
   color-scheme:light;
@@ -32,7 +32,6 @@ button{color:inherit}
 .page{width:min(100%,1000px);min-height:100svh;margin:0 auto;padding:clamp(25px,4vw,48px) clamp(22px,6vw,70px) calc(118px + var(--safe-bottom));position:relative;z-index:1}
 .header{display:flex;align-items:flex-start;justify-content:space-between}
 .brand{font-size:clamp(38px,5vw,54px);line-height:1;font-weight:560;letter-spacing:-.065em;text-shadow:0 2px 20px #1c2c4b33}
-.beta-label{display:inline-block;margin-left:10px;padding:5px 8px;border:1px solid rgba(255,255,255,.34);border-radius:12px;vertical-align:middle;color:rgba(255,255,255,.84);font-size:9px;font-weight:600;letter-spacing:.12em;text-shadow:none}
 .location{min-height:44px;margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:0 8px 0 0;border:0;background:transparent;color:rgba(255,255,255,.94);font-size:16px;font-weight:520;text-shadow:0 1px 12px #1c2c4b44}
 .location svg{width:19px;height:19px}
 .bell{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(233,238,248,.2);backdrop-filter:blur(var(--glass-blur)) saturate(165%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(165%);display:grid;place-items:center;box-shadow:0 8px 26px rgba(20,32,54,.16),inset 0 1px 0 rgba(255,255,255,.32);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,border-color .22s}
@@ -45,6 +44,9 @@ button{color:inherit}
 .remaining{font-size:clamp(21px,3vw,28px);font-weight:570;letter-spacing:-.035em;margin-top:18px;text-shadow:0 2px 18px rgba(33,43,62,.15)}
 .departure{font-size:15px;font-weight:550;letter-spacing:-.01em;color:rgba(255,255,255,.9);margin-top:8px;text-shadow:0 1px 14px rgba(18,28,48,.22)}
 .departure-detail{font-size:12px;font-weight:510;color:rgba(255,255,255,.8);margin-top:5px;text-shadow:0 1px 12px rgba(18,28,48,.2)}
+.arrival-estimate{font-size:13px;font-weight:520;color:rgba(255,255,255,.86);margin-top:5px;text-shadow:0 1px 12px rgba(18,28,48,.2)}
+.today-action{display:flex;align-items:flex-start;gap:10px;max-width:680px;margin-top:15px;padding:11px 15px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:rgba(22,31,49,.24);font-size:14px;font-weight:600;line-height:1.45;color:#fff;text-shadow:0 1px 12px rgba(18,28,48,.2)}
+.today-action svg{width:19px;height:19px;flex:0 0 19px;margin-top:1px;color:#ffe49a}
 .golden-hour{font-size:13px;font-weight:520;letter-spacing:-.005em;color:rgba(255,255,255,.82);margin-top:6px;text-shadow:0 1px 12px rgba(18,28,48,.2)}
 .orbit{position:relative;margin-top:clamp(2px,1vh,18px);height:clamp(130px,19vw,205px);max-width:800px}
 .orbit svg{width:100%;height:100%;overflow:visible}
@@ -81,6 +83,13 @@ button{color:inherit}
 .home-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:rgba(255,255,255,.82);margin-top:5px}
 .arrow-circle{margin-left:auto;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:0 0 54px}
 .arrow-circle svg{width:27px;height:27px}
+.share-card{grid-column:1/-1;border-radius:28px;padding:18px 22px}
+.share-heading{font-size:16px;font-weight:620;letter-spacing:-.02em}
+.share-copy{font-size:13px!important;margin:5px 0 10px!important}
+.share-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.share-controls .field{flex:1 1 220px;margin:6px 0}
+.share-controls .action{flex:0 0 auto}
+.share-card .status{margin-top:8px}
 .tabbar{position:fixed;z-index:10;left:50%;bottom:max(16px,calc(var(--safe-bottom) + 10px));transform:translateX(-50%);width:min(460px,calc(100% - 42px));height:82px;border-radius:44px;padding:7px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;border:1px solid rgba(255,255,255,.5);background:rgba(205,216,238,.25);backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);box-shadow:0 12px 42px rgba(18,30,52,.24),inset 0 1px 0 rgba(255,255,255,.42)}
 .tabbar:before{content:"";position:absolute;inset:0 auto 0 -45%;width:38%;pointer-events:none;background:linear-gradient(110deg,transparent,rgba(255,255,255,.2),transparent);animation:glass-reflection 14s cubic-bezier(.2,.7,.25,1) infinite}
 @keyframes glass-reflection{0%,78%{transform:translateX(0);opacity:0}82%{opacity:.48}100%{transform:translateX(390%);opacity:0}}
@@ -95,6 +104,7 @@ button{color:inherit}
 .view p{font-size:15px;line-height:1.7;color:rgba(255,255,255,.8);max-width:520px}
 .sheet{max-width:650px;padding:30px;border-radius:30px;background:rgba(210,221,240,.23);border:1px solid rgba(255,255,255,.4);box-shadow:0 16px 42px rgba(16,26,45,.18),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(var(--glass-blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(160%)}
 .field{display:grid;gap:9px;margin:24px 0 14px}
+.field[hidden]{display:none}
 .field label{font-size:14px;font-weight:600}
 .field input{height:52px;width:100%;padding:0 16px;border-radius:15px;border:1px solid rgba(255,255,255,.5);background:rgba(24,35,57,.2);color:#fff;outline:none;transition:border-color .18s,background .18s,box-shadow .18s}
 .field input::placeholder{color:rgba(255,255,255,.78)}
@@ -114,6 +124,7 @@ button{color:inherit}
 .data-alert button{min-height:44px;padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(225,233,246,.2);font-size:12px;font-weight:600;white-space:nowrap}
 .data-alert button:disabled{opacity:.55}
 .tab:focus-visible,.bell:focus-visible,.location:focus-visible,.action:focus-visible,.home-card:focus-visible,.data-alert button:focus-visible,.field select:focus-visible,.field input:focus-visible,.toggle-row input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.location-toggle[aria-pressed="true"],.provider-toggle[aria-checked="true"]{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
 .action{transition:transform .2s,background .2s,border-color .2s}
 .action:active,.data-alert button:active{transform:scale(.97)}
 .welcome-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:1px solid rgba(255,255,255,.46);border-radius:30px;background:rgba(39,51,74,.86);color:#fff;box-shadow:0 22px 70px rgba(8,15,29,.38);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);overflow:auto}
@@ -143,7 +154,7 @@ button{color:inherit}
   <section class="view active" id="homeView">
     <header class="header">
       <div>
-        <div class="brand">sunset.<span class="beta-label">WEB BETA 1</span></div>
+        <div class="brand">sunset.</div>
         <button class="location" id="locationButton" aria-label="Update location">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.7 8 12 8 12s8-6.3 8-12a8 8 0 0 0-8-8Zm0 11.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Z"/></svg>
           <span id="place">Tokyo</span>
@@ -161,6 +172,11 @@ button{color:inherit}
       <div class="remaining" id="remaining" aria-live="polite">Loading sunset…</div>
       <div class="departure" id="leaveBy" aria-live="polite">Leave-by estimate loading…</div>
       <div class="departure-detail" id="departureDetail" aria-live="polite"></div>
+      <div class="arrival-estimate" id="arrivalEstimate" aria-live="polite"></div>
+      <div class="today-action" id="todayAction" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2m0 14v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M3 12h2m14 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>
+        <span id="todayActionText">Preparing today’s plan…</span>
+      </div>
       <div class="golden-hour" id="goldenHour" aria-live="polite">Approximate golden hour loading…</div>
     </section>
 
@@ -196,6 +212,16 @@ button{color:inherit}
         <span class="home-copy"><span class="home-title" id="homeTitle">Head home</span><span class="home-sub" id="homeSub">Get directions</span></span>
         <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
       </button>
+      <article class="share-card glass-card">
+        <div class="share-heading">Share a return plan</div>
+        <p class="share-copy">Choose what to send. Your browser’s share sheet lets you select a recipient.</p>
+        <div class="share-controls">
+          <div class="field"><label for="shareContent">What to share</label><select id="shareContent"><option value="full">Full return plan</option><option value="departure">Leave-by time</option><option value="arrival">Arrival estimate</option></select></div>
+          <button class="action" id="sharePlan">Share…</button>
+          <button class="action" id="copyPlan">Copy plan</button>
+        </div>
+        <div class="status" id="shareStatus" role="status" aria-live="polite">Sharing is always started by you.</div>
+      </article>
     </section>
   </section>
 
@@ -219,6 +245,18 @@ button{color:inherit}
     <div class="sheet">
       <h1>Settings</h1>
       <p>Make sunset yours.</p>
+      <div class="field">
+        <label id="sunsetLocationLabel">Sunset location</label>
+        <div class="actions" role="group" aria-labelledby="sunsetLocationLabel">
+          <button class="action location-toggle" id="sunsetPlaceMode" aria-pressed="true">Saved place</button>
+          <button class="action location-toggle" id="sunsetCurrentMode" aria-pressed="false">Use current location</button>
+        </div>
+        <label for="sunsetPlaceInput">City or place</label>
+        <input id="sunsetPlaceInput" placeholder="City, address, or travel destination" autocomplete="off">
+        <div class="actions"><button class="action" id="saveSunsetPlace">Find &amp; save place</button></div>
+        <div class="status">Place-search terms go to Photon. Current coordinates are sent to Open-Meteo for local weather and sun times only while this page is open. SUNSET does not track location in the background; trip time remains your manual estimate.</div>
+        <div class="status" id="sunsetPlaceStatus" role="status" aria-live="polite">Using your saved place for local sunset times.</div>
+      </div>
       <div class="field"><label>Location</label><div class="actions"><button class="action" id="refreshLocation">Update location</button></div><div class="status" id="locationStatus">Used only with your permission.</div></div>
       <div class="field">
         <label id="mapProviderLabel">Directions provider</label>
@@ -247,12 +285,27 @@ button{color:inherit}
     <h1 id="welcomeTitle">Enjoy every sunset.</h1>
     <p>Know when golden hour begins, and when to leave so you can get back before sunset. Start by saving a place.</p>
     <div class="field">
+      <label for="welcomeSunsetMode">Sunset times for</label>
+      <select id="welcomeSunsetMode"><option value="place">Choose a place</option><option value="current">Current location</option></select>
+      <div class="status">Location is optional. Current coordinates are sent to Open-Meteo for local weather and sun times only after you choose them; SUNSET does not track in the background. Place searches use Photon.</div>
+    </div>
+    <div class="field" id="welcomeSunsetPlaceField">
+      <label for="welcomeSunsetPlace">City or place</label>
+      <input id="welcomeSunsetPlace" placeholder="City, address, or study-abroad destination" value="Tokyo" autocomplete="off">
+      <div class="status">SUNSET uses the place’s local time zone. Place searches use Photon; weather and sun times use Open-Meteo.</div>
+    </div>
+    <div class="field">
       <label for="welcomeType">What kind of place?</label>
       <select id="welcomeType"><option value="home">Home</option><option value="work">Work</option><option value="school">School</option><option value="other">Other</option></select>
     </div>
     <div class="field">
       <label for="welcomeDestination">Your destination</label>
       <input id="welcomeDestination" placeholder="Search for a place or enter an address" autocomplete="street-address">
+    </div>
+    <div class="field">
+      <label for="welcomeTravelMinutes">Typical travel time</label>
+      <input id="welcomeTravelMinutes" type="number" min="5" max="180" step="5" value="30">
+      <div class="status">A manual estimate for your trip. The web version does not provide live route time.</div>
     </div>
     <div class="field">
       <label for="welcomeBuffer">Arrive before sunset</label>
@@ -272,7 +325,12 @@ button{color:inherit}
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-let coords={latitude:35.7019,longitude:139.5067},sunrise=null,sunset=null,cloudCover=null,weatherCode=null;
+const defaultSunsetCoordinates={latitude:35.7019,longitude:139.5067};
+let savedSunsetPlace=localStorage.getItem('sunset-location-place')||'Tokyo';
+let savedSunsetCoordinates=readSavedSunsetCoordinates();
+let sunsetLocationMode=localStorage.getItem('sunset-location-mode')==='current'?'current':'place';
+let sunsetPlaceName=savedSunsetPlace,currentLocationCoordinates=null;
+let coords={...savedSunsetCoordinates},sunrise=null,sunset=null,cloudCover=null,weatherCode=null;
 let travelMinutes=normalizeTravelMinutes(localStorage.getItem('sunset-travel-minutes'));
 let arrivalBufferMinutes=normalizeBufferMinutes(localStorage.getItem('sunset-arrival-buffer'));
 let departureLeadMinutes=normalizeLeadMinutes(localStorage.getItem('sunset-departure-lead'));
@@ -280,6 +338,13 @@ let destinationType=normalizeDestinationType(localStorage.getItem('sunset-home-t
 const reminderTimers={departure:null,golden:null};
 let locationTimezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 const clock=d=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:locationTimezone}).format(d);
+function readSavedSunsetCoordinates(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('sunset-location-coordinate')||'null');
+  if(Number.isFinite(saved?.latitude)&&Number.isFinite(saved?.longitude)&&Math.abs(saved.latitude)<=90&&Math.abs(saved.longitude)<=180)return{latitude:saved.latitude,longitude:saved.longitude};
+ }catch(error){localStorage.removeItem('sunset-location-coordinate');}
+ return{...defaultSunsetCoordinates};
+}
 function normalizeTravelMinutes(value){if(value==null||value==='')return 30;const n=Number(value);return Number.isFinite(n)?Math.min(180,Math.max(5,Math.round(n/5)*5)):30}
 function normalizeBufferMinutes(value){if(value==null||value==='')return 15;const n=Number(value);return[0,5,10,15,20,30,45,60].includes(n)?n:15}
 function normalizeLeadMinutes(value){const n=Number(value);return[5,10,15,20,30,45,60].includes(n)?n:15}
@@ -300,16 +365,33 @@ function updateClock(){
   const departure=new Date(arrivalDeadline.getTime()-travelMinutes*60000);
   const hasDestination=Boolean(localStorage.getItem('sunset-home'));
   $('leaveBy').textContent=!hasDestination?'Set a destination to plan your return':now>=sunset?'Sunset has passed':now>=arrivalDeadline?'Arrival target passed · head back now':now>=departure?'Leave now · arrival buffer may be missed':`Leave by ${clock(departure)}`;
-  $('departureDetail').textContent=hasDestination?`${travelMinutes} min estimated trip · arrive by ${clock(arrivalDeadline)} · ${arrivalBufferMinutes?`${arrivalBufferMinutes} min before sunset`:'at sunset'}${$('departureAlert').checked?` · reminder target ${clock(new Date(departure.getTime()-departureLeadMinutes*60000))}`:''}`:'';
+  const arrivalEstimate=new Date(now.getTime()+travelMinutes*60000);
+  $('departureDetail').textContent=hasDestination?`${travelMinutes} min manual estimate · arrive by ${clock(arrivalDeadline)} · ${arrivalBufferMinutes?`${arrivalBufferMinutes} min before sunset`:'at sunset'}${$('departureAlert').checked?` · reminder target ${clock(new Date(departure.getTime()-departureLeadMinutes*60000))}`:''}`:'';
+  $('arrivalEstimate').textContent=hasDestination?`Estimated arrival around ${clock(arrivalEstimate)} · ${travelMinutes} min manual estimate`:'';
   const goldenStart=new Date(sunset.getTime()-60*60000);
   $('goldenHour').textContent=now>=sunset?'Golden hour has passed':now>=goldenStart?`Approximate golden hour · until ${clock(sunset)}`:`Approximate golden hour starts at ${clock(goldenStart)}`;
+  let guidance;
+  if(hasDestination&&now>=arrivalDeadline)guidance='Arrival target has passed';
+  else if(now>=sunset)guidance='Sunset has passed';
+  else if(hasDestination&&now>=departure)guidance='Leave now to aim for your arrival target';
+  else if(hasDestination&&Math.ceil((departure-now)/60000)<=15)guidance=`Leave in ${Math.max(1,Math.ceil((departure-now)/60000))} min to aim for your arrival target`;
+  else if(now>=goldenStart)guidance='Golden hour has started';
+  else{
+   const minutesUntilSunset=Math.max(1,Math.ceil(diff/60000));
+   guidance=`Sunset in ${minutesUntilSunset>=60?`${Math.floor(minutesUntilSunset/60)}h ${minutesUntilSunset%60}m`:`${minutesUntilSunset} min`}`;
+  }
+  $('todayActionText').textContent=guidance;
  }else{
   $('leaveBy').textContent='Departure estimate unavailable';
   $('departureDetail').textContent='';
+  $('arrivalEstimate').textContent='';
   $('goldenHour').textContent='Golden hour unavailable';
+  $('todayActionText').textContent='Sunset timing is unavailable';
  }
  const span=sunrise&&sunset&&sunset-sunrise>0?sunset-sunrise:null;
- const raw=span?(now-sunrise)/span:((now.getHours()*60+now.getMinutes()+now.getSeconds()/60)-360)/(12*60);
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:locationTimezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now);
+ const localPart=type=>Number(parts.find(part=>part.type===type)?.value||0);
+ const raw=span?(now-sunrise)/span:((localPart('hour')*60+localPart('minute')+localPart('second')/60)-360)/(12*60);
  const p=Math.max(0,Math.min(1,raw));
  const x=8+744*p,y=184-668*p*(1-p);
  $('sunPoint').setAttribute('cx',x);$('sunPoint').setAttribute('cy',y);
@@ -383,10 +465,95 @@ async function loadData(){
   $('dataStatus').textContent='Couldn’t load live data. Check your connection and try again.';$('dataAlert').hidden=false;updateClock();
  }finally{retry.disabled=false;retry.textContent='Try again';}
 }
+async function findPlace(query){
+ const response=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1`);
+ if(!response.ok)throw Error('Place lookup unavailable');
+ const feature=(await response.json()).features?.[0],coordinates=feature?.geometry?.coordinates,properties=feature?.properties||{};
+ if(!Array.isArray(coordinates)||coordinates.length<2)throw Error('No matching place');
+ const longitude=Number(coordinates[0]),latitude=Number(coordinates[1]);
+ if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180)throw Error('Invalid place coordinate');
+ const name=[properties.name,properties.city,properties.state,properties.country].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(', ')||query;
+ return{latitude,longitude,name};
+}
+async function saveSunsetPlace(query){
+ const trimmed=query.trim();
+ if(!trimmed){$('sunsetPlaceStatus').textContent='Enter a city or place first.';return false;}
+ $('sunsetPlaceStatus').textContent='Finding place…';
+ $('saveSunsetPlace').disabled=true;
+ try{
+  const place=await findPlace(trimmed);
+  savedSunsetPlace=place.name;savedSunsetCoordinates={latitude:place.latitude,longitude:place.longitude};
+  localStorage.setItem('sunset-location-place',savedSunsetPlace);
+  localStorage.setItem('sunset-location-coordinate',JSON.stringify(savedSunsetCoordinates));
+  localStorage.setItem('sunset-location-mode','place');
+  sunsetLocationMode='place';sunsetPlaceName=savedSunsetPlace;currentLocationCoordinates=null;coords={...savedSunsetCoordinates};
+  $('sunsetPlaceInput').value=savedSunsetPlace;$('place').textContent=savedSunsetPlace;
+  updateSunsetLocationControls();
+  $('sunsetPlaceStatus').textContent=`Using ${savedSunsetPlace}’s local time for sunset and weather.`;
+  await loadData();
+  return true;
+ }catch(error){
+  $('sunsetPlaceStatus').textContent=error.message==='No matching place'?'No matching place found. Try a more specific city or address.':'Couldn’t find that place. Check the spelling or use a full address.';
+  return false;
+ }finally{$('saveSunsetPlace').disabled=false;}
+}
+function updateSunsetLocationControls(){
+ const isCurrent=sunsetLocationMode==='current';
+ $('sunsetPlaceMode').setAttribute('aria-pressed',String(!isCurrent));
+ $('sunsetCurrentMode').setAttribute('aria-pressed',String(isCurrent));
+}
+function setSunsetLocationMode(mode){
+ if(mode==='current'){
+  sunsetLocationMode='current';localStorage.setItem('sunset-location-mode','current');
+  updateSunsetLocationControls();getLocation();return;
+ }
+ sunsetLocationMode='place';localStorage.setItem('sunset-location-mode','place');
+ currentLocationCoordinates=null;coords={...savedSunsetCoordinates};sunsetPlaceName=savedSunsetPlace;
+ $('place').textContent=savedSunsetPlace;
+ $('sunsetPlaceStatus').textContent=`Using ${savedSunsetPlace}’s local time for sunset and weather.`;
+ $('locationStatus').textContent='Current location is not being used.';
+ updateSunsetLocationControls();loadData();
+}
 function getLocation(){
- if(!navigator.geolocation){$('locationStatus').textContent='Location is unavailable in this browser.';return;}
+ if(!navigator.geolocation){
+  sunsetLocationMode='place';localStorage.setItem('sunset-location-mode','place');
+  $('locationStatus').textContent='Location is unavailable in this browser. Using your saved place.';
+  $('sunsetPlaceStatus').textContent='Location is unavailable in this browser; your saved place remains active.';
+  setSunsetLocationMode('place');return;
+ }
  $('place').textContent='Finding location…';$('locationStatus').textContent='Finding your location…';
- navigator.geolocation.getCurrentPosition(pos=>{coords={latitude:pos.coords.latitude,longitude:pos.coords.longitude};$('place').textContent='Current location';$('locationStatus').textContent='Location updated.';loadData();},()=>{$('locationStatus').textContent='Could not access location. Showing Tokyo.';$('place').textContent='Tokyo';coords={latitude:35.7019,longitude:139.5067};loadData();},{timeout:10000,maximumAge:300000});
+ navigator.geolocation.getCurrentPosition(pos=>{
+  currentLocationCoordinates={latitude:pos.coords.latitude,longitude:pos.coords.longitude};
+  coords={...currentLocationCoordinates};sunsetPlaceName='Current location';sunsetLocationMode='current';
+  localStorage.setItem('sunset-location-mode','current');
+  $('place').textContent='Current location';
+  $('locationStatus').textContent='Location updated for this session. SUNSET does not track location in the background.';
+  $('sunsetPlaceStatus').textContent='Current location is used only while this page is open. No continuous background tracking.';
+  updateSunsetLocationControls();loadData();
+ },()=>{
+  sunsetLocationMode='place';localStorage.setItem('sunset-location-mode','place');
+  currentLocationCoordinates=null;coords={...savedSunsetCoordinates};sunsetPlaceName=savedSunsetPlace;
+  $('place').textContent=savedSunsetPlace;
+  $('locationStatus').textContent=`Couldn’t access your location. Using ${savedSunsetPlace}.`;
+  $('sunsetPlaceStatus').textContent='Location access is unavailable; your saved place remains active.';
+  updateSunsetLocationControls();loadData();
+ },{timeout:12000,maximumAge:120000,enableHighAccuracy:false});
+}
+async function restoreCurrentLocationIfGranted(){
+ if(sunsetLocationMode!=='current')return;
+ let permissionCheckFailed=false;
+ try{
+  if(navigator.permissions?.query){
+   const permission=await navigator.permissions.query({name:'geolocation'});
+   if(permission.state==='granted'){getLocation();return;}
+  }
+ }catch(error){permissionCheckFailed=true;}
+ sunsetLocationMode='place';localStorage.setItem('sunset-location-mode','place');
+ coords={...savedSunsetCoordinates};sunsetPlaceName=savedSunsetPlace;$('place').textContent=savedSunsetPlace;
+ $('locationStatus').textContent=permissionCheckFailed?'Couldn’t check location permission. Showing your saved place until you choose current location.':'Showing your saved place. Choose current location when you want to update it.';
+ $('sunsetPlaceStatus').textContent='Current location is requested only after you choose it. Your saved place works without location access.';
+ updateSunsetLocationControls();
+ loadData();
 }
 function scheduleNotifications(){
  Object.keys(reminderTimers).forEach(key=>{if(reminderTimers[key])clearTimeout(reminderTimers[key]);reminderTimers[key]=null;});
@@ -420,11 +587,18 @@ document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>
 $('homeAddress').value=localStorage.getItem('sunset-home')||'';
 $('homeType').value=destinationType;
 $('travelMinutes').value=travelMinutes;
+$('place').textContent=savedSunsetPlace;
+$('sunsetPlaceInput').value=savedSunsetPlace;
+$('sunsetPlaceStatus').textContent=`Using ${savedSunsetPlace}’s local time for sunset and weather.`;
+$('welcomeSunsetPlace').value=savedSunsetPlace;
+$('welcomeSunsetMode').value=sunsetLocationMode;
+$('welcomeSunsetPlaceField').hidden=sunsetLocationMode==='current';
 $('arrivalBuffer').value=String(arrivalBufferMinutes);
 $('settingsArrivalBuffer').value=String(arrivalBufferMinutes);
 $('departureLead').value=String(departureLeadMinutes);
 $('departureAlert').checked=localStorage.getItem('sunset-departure-alert')==='true';
 $('goldenHourAlert').checked=localStorage.getItem('sunset-golden-hour-alert')==='true';
+updateSunsetLocationControls();
 function updateHomeTitle(){
  const titles={home:'Head home',work:'Head to work',school:'Head to school',other:'Head to destination'};
  $('homeTitle').textContent=titles[destinationType]||titles.home;
@@ -458,9 +632,15 @@ async function setMapPreview(dest){
  $('mapPreviewContainer').hidden=false;
 }
 $('travelMinutes').addEventListener('change',()=>{travelMinutes=normalizeTravelMinutes($('travelMinutes').value);$('travelMinutes').value=travelMinutes;localStorage.setItem('sunset-travel-minutes',String(travelMinutes));updateClock();scheduleNotifications();});
+$('welcomeTravelMinutes').value=travelMinutes;
+$('welcomeTravelMinutes').addEventListener('change',()=>{$('welcomeTravelMinutes').value=normalizeTravelMinutes($('welcomeTravelMinutes').value);});
 $('arrivalBuffer').addEventListener('change',()=>{arrivalBufferMinutes=normalizeBufferMinutes($('arrivalBuffer').value);$('arrivalBuffer').value=String(arrivalBufferMinutes);$('settingsArrivalBuffer').value=String(arrivalBufferMinutes);localStorage.setItem('sunset-arrival-buffer',String(arrivalBufferMinutes));updateClock();scheduleNotifications();});
 $('settingsArrivalBuffer').addEventListener('change',()=>{$('arrivalBuffer').value=$('settingsArrivalBuffer').value;$('arrivalBuffer').dispatchEvent(new Event('change'));});
 $('homeType').addEventListener('change',()=>{destinationType=normalizeDestinationType($('homeType').value);localStorage.setItem('sunset-home-type',destinationType);updateHomeTitle();});
+$('sunsetPlaceMode').onclick=()=>setSunsetLocationMode('place');
+$('sunsetCurrentMode').onclick=()=>setSunsetLocationMode('current');
+$('saveSunsetPlace').onclick=()=>saveSunsetPlace($('sunsetPlaceInput').value);
+$('welcomeSunsetMode').addEventListener('change',()=>{$('welcomeSunsetPlaceField').hidden=$('welcomeSunsetMode').value==='current';});
 $('departureLead').addEventListener('change',()=>{departureLeadMinutes=normalizeLeadMinutes($('departureLead').value);$('departureLead').value=String(departureLeadMinutes);localStorage.setItem('sunset-departure-lead',String(departureLeadMinutes));scheduleNotifications();});
 $('departureAlert').addEventListener('change',()=>{localStorage.setItem('sunset-departure-alert',String($('departureAlert').checked));scheduleNotifications();});
 $('goldenHourAlert').addEventListener('change',()=>{localStorage.setItem('sunset-golden-hour-alert',String($('goldenHourAlert').checked));scheduleNotifications();});
@@ -468,12 +648,47 @@ $('saveHome').onclick=async()=>{const value=$('homeAddress').value.trim();if(!va
 function openDirections(dest){
  if(!dest)return false;
  const provider=localStorage.getItem('sunset-map-provider')||'apple';
- const origin=coords.latitude+','+coords.longitude;
+ const origin=currentLocationCoordinates?`${currentLocationCoordinates.latitude},${currentLocationCoordinates.longitude}`:null;
  const url=provider==='google'
-  ?`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=transit`
-  :`https://maps.apple.com/?saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(dest)}&dirflg=d`;
+  ?`https://www.google.com/maps/dir/?api=1${origin?`&origin=${encodeURIComponent(origin)}`:''}&destination=${encodeURIComponent(dest)}&travelmode=driving`
+  :`https://maps.apple.com/?${origin?`saddr=${encodeURIComponent(origin)}&`:''}daddr=${encodeURIComponent(dest)}&dirflg=d`;
  window.open(url,'_blank','noopener');
  return true;
+}
+function getShareText(kind){
+ const destination=localStorage.getItem('sunset-home');
+ if(!destination)throw Error('Save a destination before sharing a return plan.');
+ if(!sunset)throw Error('Sunset data is unavailable. Try again when it has loaded.');
+ const now=new Date(),arrivalTarget=new Date(sunset.getTime()-arrivalBufferMinutes*60000);
+ const leaveBy=new Date(arrivalTarget.getTime()-travelMinutes*60000);
+ const arrivalEstimate=new Date(now.getTime()+travelMinutes*60000);
+ const buffer=arrivalBufferMinutes?`${arrivalBufferMinutes} min before sunset`:'at sunset';
+ const leaveLine=`Leave by ${clock(leaveBy)} to aim for arrival by ${clock(arrivalTarget)} (${buffer}).`;
+ const arrivalLine=`Estimated arrival at ${destination}: around ${clock(arrivalEstimate)} (${travelMinutes} min manual estimate).`;
+ const sunsetLine=`Local sunset: ${clock(sunset)}. Times are estimates, not guarantees.`;
+ if(kind==='departure')return`SUNSET · ${destination}\n${leaveLine}\n${sunsetLine}`;
+ if(kind==='arrival')return`SUNSET · ${destination}\n${arrivalLine}\n${sunsetLine}`;
+ return`SUNSET return plan · ${destination}\n${arrivalLine}\n${leaveLine}\n${sunsetLine}`;
+}
+async function shareSelectedPlan(){
+ try{
+  const text=getShareText($('shareContent').value);
+  if(!navigator.share){$('shareStatus').textContent='Your browser does not support a share sheet. Use Copy plan instead.';return;}
+  await navigator.share({title:'SUNSET return plan',text});
+  $('shareStatus').textContent='Share sheet closed. Nothing was shared unless you selected a recipient and sent it.';
+ }catch(error){
+  $('shareStatus').textContent=error.name==='AbortError'?'Sharing cancelled. No message was sent.':error.message==='Save a destination before sharing a return plan.'||error.message==='Sunset data is unavailable. Try again when it has loaded.'?error.message:'Couldn’t open the share sheet. Use Copy plan instead.';
+ }
+}
+async function copySelectedPlan(){
+ try{
+  const text=getShareText($('shareContent').value);
+  if(!navigator.clipboard?.writeText){$('shareStatus').textContent='Clipboard access is unavailable in this browser context.';return;}
+  await navigator.clipboard.writeText(text);
+  $('shareStatus').textContent='Plan copied. Choose where to paste it.';
+ }catch(error){
+  $('shareStatus').textContent=error.message==='Save a destination before sharing a return plan.'||error.message==='Sunset data is unavailable. Try again when it has loaded.'?error.message:'Couldn’t copy the plan. Check browser clipboard permissions.';
+ }
 }
 $('openMaps').onclick=()=>{const dest=localStorage.getItem('sunset-home')||$('homeAddress').value.trim();if(!dest){$('mapStatus').textContent='Save a destination first.';return;}openDirections(dest);};
 $('goHome').onclick=()=>{const saved=localStorage.getItem('sunset-home');if(!saved){document.querySelector('[data-view="mapsView"]').click();return;}openDirections(saved);};
@@ -487,21 +702,35 @@ function setMapProvider(provider){
 $('providerApple').onclick=()=>setMapProvider('apple');
 $('providerGoogle').onclick=()=>setMapProvider('google');
 setMapProvider(localStorage.getItem('sunset-map-provider')==='google'?'google':'apple');
+$('sharePlan').onclick=shareSelectedPlan;
+$('copyPlan').onclick=copySelectedPlan;
 $('welcomeSave').onclick=async()=>{
  const value=$('welcomeDestination').value.trim();
  if(!value){$('welcomeStatus').textContent='Enter a place, or choose “Set this up later”.';$('welcomeDestination').focus();return;}
+ $('welcomeSave').disabled=true;
+ if($('welcomeSunsetMode').value==='place'){
+  const placeSaved=await saveSunsetPlace($('welcomeSunsetPlace').value);
+  if(!placeSaved){$('welcomeStatus').textContent=$('sunsetPlaceStatus').textContent;$('welcomeSave').disabled=false;return;}
+ }else{
+  sunsetLocationMode='current';localStorage.setItem('sunset-location-mode','current');updateSunsetLocationControls();
+ }
  destinationType=normalizeDestinationType($('welcomeType').value);
+ travelMinutes=normalizeTravelMinutes($('welcomeTravelMinutes').value);
  arrivalBufferMinutes=normalizeBufferMinutes($('welcomeBuffer').value);
  localStorage.setItem('sunset-home',value);
  localStorage.setItem('sunset-home-type',destinationType);
+ localStorage.setItem('sunset-travel-minutes',String(travelMinutes));
  localStorage.setItem('sunset-arrival-buffer',String(arrivalBufferMinutes));
  localStorage.setItem('sunset-welcome-completed','true');
  $('homeAddress').value=value;$('homeType').value=destinationType;
+ $('travelMinutes').value=travelMinutes;
  $('arrivalBuffer').value=String(arrivalBufferMinutes);$('settingsArrivalBuffer').value=String(arrivalBufferMinutes);
  $('homeSub').textContent=value;updateHomeTitle();updateClock();
  $('welcomeScreen').close();
+ if($('welcomeSunsetMode').value==='current')getLocation();
  await setMapPreview(value);
  scheduleNotifications();
+ $('welcomeSave').disabled=false;
 };
 $('welcomeLater').onclick=()=>{localStorage.setItem('sunset-welcome-completed','true');$('welcomeScreen').close();};
 $('welcomeScreen').addEventListener('cancel',event=>{event.preventDefault();localStorage.setItem('sunset-welcome-completed','true');$('welcomeScreen').close();});
@@ -514,7 +743,7 @@ const saved=localStorage.getItem('sunset-home');
 if(saved){$('homeSub').textContent=saved;setMapPreview(saved);localStorage.setItem('sunset-welcome-completed','true');}
 if(!localStorage.getItem('sunset-welcome-completed'))$('welcomeScreen').showModal();
 updateWeatherGlyph(weatherCode);
-loadData();updateClock();setInterval(updateClock,1000);setInterval(loadData,30*60*1000);
+loadData();updateClock();setInterval(updateClock,1000);setInterval(loadData,30*60*1000);restoreCurrentLocationIfGranted();
 </script>
 </body>
 </html>

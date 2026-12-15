@@ -20,15 +20,15 @@ The app is a beta. It may be blocked or warn at first launch because it has no D
 
 ## Configure links
 
-Edit `config.js` after the repository exists. Replace `[WEB_BETA_URL]`, `[GITHUB_REPOSITORY_URL]`, `[MAC_GITHUB_RELEASES_URL]`, `[LATEST_RELEASE_URL]`, and `[MAC_DOWNLOAD_URL]` with confirmed HTTPS destinations. Set the remaining Mac detail values to the verified release facts already recorded above. The site keeps links disabled when URLs remain placeholders.
+`config.js` contains the confirmed HTTPS URLs for the Web Beta, repository, Mac releases, latest release, and Mac ZIP. Update those values if the published URLs or release asset change. The site keeps links disabled when a destination is missing or still a placeholder.
 
 ## GitHub Pages
 
 1. Push this directory's contents to the repository's default branch.
 2. Open **Settings → Pages**.
 3. Choose **Deploy from a branch**, select the default branch and `/(root)`, and save.
-4. Once Pages publishes, set `webBetaUrl` in `config.js` to the site's `/app/` URL and push the update.
-5. Verify the site and app on iPhone Safari, tablet, and desktop.
+4. Keep `webBetaUrl` in `config.js` pointed at the site's `/app/` URL.
+5. Verify the site and app on iPhone Safari, tablet, and desktop after each release.
 
 The landing page is plain HTML/CSS/JavaScript and needs no build step. For local preview, run `python3 -m http.server 8000` from this directory.
 
