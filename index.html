@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#182338">
-  <meta name="description" content="Enjoy every sunset. See today's sunset, a personal leave-by estimate, and an approximate golden hour in sunset." />
-  <title>sunset. — Enjoy every sunset.</title>
+  <meta name="description" content="SUNSET Beta 2 brings sunset timing, an evening forecast, and one clear route home together in an atmospheric iPhone app." />
+  <title>SUNSET Beta 2 — Make it home before sunset</title>
   <link rel="icon" href="sunset-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
@@ -18,8 +18,9 @@
     <a class="wordmark" href="#top" aria-label="sunset. home">sunset<span>.</span></a>
     <nav class="header-nav" aria-label="Main navigation">
       <a href="#experience">Experience</a>
-      <a href="#get-sunset">Web Beta</a>
-      <a href="#get-sunset">Mac</a>
+      <a href="#what-changed">What’s new</a>
+      <a href="#return-home">Return</a>
+      <a href="#get-sunset">Availability</a>
       <a class="nav-github" href="#github">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -27,28 +28,28 @@
   <main id="main">
     <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> A quieter way to follow the day</p>
-        <h1 id="hero-title">Enjoy every<br><em>sunset.</em></h1>
-        <p class="hero-lede">See when the sun will set, when to set out for a place you choose, and when the evening light may begin.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Introducing the iOS app · Beta 2</p>
+        <h1 id="hero-title">Make it home<br><em>before sunset.</em></h1>
+        <p class="hero-lede">Know how much daylight remains, see the evening forecast, and find a route back to your saved home.</p>
         <div class="hero-actions">
-          <a class="button button-primary button-unavailable" data-link="webBeta" href="#get-sunset" aria-disabled="true">Open Web Beta ↗</a>
-          <a class="button button-glass button-unavailable" data-link="mac" href="#get-sunset" aria-disabled="true">Download Mac Beta 1 ↗</a>
+          <span class="button button-primary button-unavailable" aria-disabled="true">iOS Beta 2 · Availability to be announced</span>
+          <a class="button button-glass" href="#what-changed">See what’s new ↓</a>
         </div>
-        <p class="availability"><span class="status-dot"></span> SUNSET Web v7 · Mac Beta 1</p>
+        <p class="availability"><span class="status-dot"></span> A focused redesign of Home, Explore, Return, and Settings</p>
       </div>
 
-      <div class="hero-visual" aria-label="A preview of the sunset interface">
+      <div class="hero-visual" aria-label="Illustrative preview of the SUNSET Beta 2 Home interface">
         <div class="preview-halo" aria-hidden="true"></div>
-        <article class="device-preview" aria-label="Interface preview using sample values">
+        <article class="device-preview" aria-label="Illustrative Beta 2 interface preview using sample values, not a screenshot">
           <div class="device-screen">
             <div class="preview-sky" aria-hidden="true"></div>
             <div class="preview-content">
-              <div class="preview-topline"><span class="preview-brand">sunset.</span><span class="preview-location"><span aria-hidden="true">⌖</span> Tokyo</span><span class="preview-bell" aria-hidden="true">♧</span></div>
-              <div class="preview-time-label">SUNSET</div>
+              <div class="preview-topline"><span class="preview-brand">sunset.</span><span class="preview-location"><span aria-hidden="true">⌖</span> Tokyo</span><span class="preview-bell" aria-hidden="true">⚙</span></div>
+              <div class="preview-time-label">16:26 · LOCAL TIME</div>
               <div class="preview-time">18:42</div>
               <div class="preview-remaining">2h 16m until sunset</div>
-              <div class="preview-departure">Leave by 18:12 <span>· 30 min estimated trip</span></div>
-              <div class="preview-golden">Approx. golden hour starts at 17:42</div>
+              <div class="preview-departure">Sunset at 18:42 <span>· minutes only</span></div>
+              <div class="preview-golden">Explore the forecast and today’s sun path</div>
               <svg class="sun-path" viewBox="0 0 420 120" role="img" aria-label="Sun path preview">
                 <path class="sun-track-muted" d="M8 111 Q210 -70 412 111" />
                 <path class="sun-track" d="M8 111 Q210 -70 412 111" />
@@ -57,78 +58,105 @@
               <div class="preview-stats"><div><span>Sunrise</span><b>05:12</b></div><div><span>Sunset</span><b>18:42</b></div><div><span>Daylight</span><b>13h 30m</b></div></div>
               <div class="preview-cards">
                 <div class="preview-card weather-preview"><span class="weather-sun" aria-hidden="true">☼</span><span><b>21° <small>Partly cloudy</small></b><small>Feels like 20° · Wind 8 km/h</small></span></div>
-                <div class="preview-card home-preview"><span class="home-glyph" aria-hidden="true">⌂</span><span><b>Head home</b><small>Get directions</small></span><span class="preview-arrow" aria-hidden="true">↗</span></div>
+                <div class="preview-card home-preview"><span class="home-glyph" aria-hidden="true">⌂</span><span><b>Plan your return</b><small>Route to your saved home</small></span><span class="preview-arrow" aria-hidden="true">↗</span></div>
               </div>
-              <div class="preview-tabs" aria-hidden="true"><span class="selected">⌂<small>Home</small></span><span>⌖<small>Maps</small></span><span>⚙<small>Settings</small></span></div>
+              <div class="preview-tabs" aria-hidden="true"><span class="selected">⌂<small>Home</small></span><span>◉<small>Explore</small></span><span>↗<small>Return</small></span><span>⚙<small>Settings</small></span></div>
             </div>
           </div>
         </article>
-        <p class="preview-caption">Interface preview · sample values</p>
+        <p class="preview-caption">Illustrative interface preview · sample values · not a screen capture</p>
       </div>
-      <a class="scroll-cue" href="#experience"><span aria-hidden="true">↓</span> A quieter way to check the sky</a>
+      <a class="scroll-cue" href="#experience"><span aria-hidden="true">↓</span> One clear way home</a>
     </section>
 
     <section class="experience section-wrap" id="experience" aria-labelledby="experience-title">
       <div class="section-heading">
-        <p class="eyebrow">Sunset at a glance</p>
-        <h2 id="experience-title">One small view<br>of the evening.</h2>
-        <p>Today's sunset time, a sun path that follows the clock, and the details that help you plan a little time outdoors.</p>
+        <p class="eyebrow">One clear decision</p>
+        <h2 id="experience-title">The evening, then<br>the way home.</h2>
+        <p>Four focused spaces turn local sunset and weather information into a practical plan to return home.</p>
       </div>
       <div class="feature-grid">
-        <article class="feature-card feature-orbit"><span class="feature-icon orbit-icon" aria-hidden="true">◜</span><h3>Follow the changing sky</h3><p>The sun path follows the actual time of day. Sky color responds to the sun’s progress and current cloud cover.</p><span class="feature-number">01</span></article>
-        <article class="feature-card"><span class="feature-icon weather-icon" aria-hidden="true">☼</span><h3>Know the day’s light</h3><p>See sunrise, sunset, daylight, local conditions, and how much time remains before sunset.</p><span class="feature-number">02</span></article>
-        <article class="feature-card"><span class="feature-icon map-icon" aria-hidden="true">◷</span><h3>Leave on your time</h3><p>Set a destination and your own estimated trip duration to see a leave-by time. It does not use live traffic.</p><span class="feature-number">03</span></article>
+        <article class="feature-card feature-orbit"><span class="feature-icon orbit-icon" aria-hidden="true">◜</span><h3>Home · Read the light</h3><p>See minutes until sunset, local weather, sunrise and sunset times, and a solar arc that follows the clock.</p></article>
+        <article class="feature-card"><span class="feature-icon weather-icon" aria-hidden="true">☼</span><h3>Explore · One sky view</h3><p>Evening forecast and Sunpath share one screen, with a date picker for the available forecast days.</p></article>
+        <article class="feature-card"><span class="feature-icon map-icon" aria-hidden="true">↗</span><h3>Return · One destination</h3><p>Search a route from your current location to Home by walking, cycling, driving, or transit.</p></article>
+        <article class="feature-card"><span class="feature-icon settings-icon" aria-hidden="true">⚙</span><h3>Settings · Your way</h3><p>Manage Home, appearance, demo time, and departure or Golden Hour reminders in clear groups.</p></article>
       </div>
-      <p class="privacy-note"><span aria-hidden="true">◈</span> Weather and sun times are provided by Open-Meteo. If current data cannot load, sunset. shows that instead of a live reading.</p>
+      <p class="privacy-note"><span aria-hidden="true">◈</span> Open-Meteo provides weather and sun times. Location updates only while the app is open and with permission; no background tracking.</p>
     </section>
 
-    <section class="platform-section iphone-section" id="leave-in-time" aria-labelledby="leave-title">
-      <div class="platform-copy">
-        <p class="eyebrow">Leave in time</p>
-        <h2 id="leave-title">A plan that starts<br>with your estimate.</h2>
-        <p>Save a school, workplace, or another destination. Choose how long you expect the trip to take, and sunset. works back from sunset to show an approximate time to leave.</p>
-        <p class="fine-print">This is based on the duration you enter. It is not a route calculation or live traffic arrival estimate.</p>
+    <section class="comparison-section section-wrap" id="what-changed" aria-labelledby="changes-title">
+      <div class="section-heading">
+        <p class="eyebrow">What changed</p>
+        <h2 id="changes-title">From a web preview<br>to a focused iPhone app.</h2>
+        <p>Beta 2 reorganizes the experience around one question: how much time is left to get home before sunset?</p>
       </div>
-      <div class="estimate-card" aria-label="Sample leave-by calculation">
-        <p class="eyebrow">Sample estimate · not live</p>
-        <div class="estimate-row"><span>Sunset</span><b>18:42</b></div>
-        <div class="estimate-row"><span>Your trip estimate</span><b>30 min</b></div>
-        <div class="estimate-result"><span>Leave by</span><b>18:12</b></div>
-        <p class="fine-print">Your actual leave-by time depends on the duration you enter.</p>
+      <div class="comparison-table" role="table" aria-label="Changes from the previous Web Beta 1 v7 to the iOS Beta 2 app">
+        <div class="comparison-head" role="row"><span role="columnheader">Web Beta 1 · v7</span><span role="columnheader">iOS app · Beta 2</span></div>
+        <div class="comparison-row" role="row"><span role="cell">Home, Maps, Settings</span><span role="cell">Home, Explore, Return, Settings</span></div>
+        <div class="comparison-row" role="row"><span role="cell">Several destination types and a manual trip estimate</span><span role="cell">A single Return flow to the saved Home</span></div>
+        <div class="comparison-row" role="row"><span role="cell">Web map preview and browser location</span><span role="cell">Native MapKit routes and foreground-only location updates</span></div>
+        <div class="comparison-row" role="row"><span role="cell">Separate sunset and return controls</span><span role="cell">Explore combines evening forecast and Sunpath</span></div>
+        <div class="comparison-row" role="row"><span role="cell">Web prototype screen with sample values</span><span role="cell">A bundled sky photo, current-time solar arc, and grouped iOS settings</span></div>
+      </div>
+      <p class="fine-print">This comparison is between the previous public Web Beta 1/v7 and the iOS Beta 2 design. They are separate editions, not successive builds of the same app.</p>
+    </section>
+
+    <section class="platform-section iphone-section" id="return-home" aria-labelledby="leave-title">
+      <div class="platform-copy">
+        <p class="eyebrow">Return</p>
+        <h2 id="leave-title">One route.<br>Straight to Home.</h2>
+        <p>Register your home once. When it is saved, Return focuses on one action: search for a way back from your current location.</p>
+        <p>Choose walking, cycling, driving, or public transit. MapKit provides available route-time estimates; cycling time remains a manual estimate because MapKit does not provide it.</p>
+        <p class="fine-print">Route times are estimates, not live traffic predictions or arrival guarantees. Location permission is required for a route from your current location.</p>
+      </div>
+      <div class="estimate-card" aria-label="Travel mode preview; sample route and time">
+        <p class="eyebrow">Choose how you travel</p>
+        <div class="estimate-row"><span>Walking</span><b>MapKit estimate</b></div>
+        <div class="estimate-row"><span>Cycling</span><b>Manual estimate</b></div>
+        <div class="estimate-row"><span>Driving</span><b>MapKit estimate</b></div>
+        <div class="estimate-row"><span>Public transit</span><b>MapKit estimate</b></div>
+        <div class="estimate-result"><span>Destination</span><b>Home</b></div>
+        <p class="fine-print">Illustrative route options · availability depends on your location and MapKit results.</p>
       </div>
     </section>
 
     <section class="platform-section golden-section section-wrap" id="golden-hour" aria-labelledby="golden-title">
       <div class="mac-orbit-art" aria-hidden="true"><div class="mac-glow"></div><div class="mac-orbit"></div><span class="mac-sun"></span><span class="mac-wordmark">sunset<span>.</span></span></div>
       <div class="platform-copy">
-        <p class="eyebrow">Golden hour</p>
+        <p class="eyebrow">Explore · Forecast & Sunpath</p>
         <h2 id="golden-title">A little space<br>for the warm light.</h2>
-        <p>sunset. marks an approximate golden-hour window beginning about 60 minutes before sunset, with an optional reminder when it starts.</p>
-        <p class="fine-print">It is a simple time-based guide, not a promise of exact photographic conditions or the light at your location.</p>
+        <p>Choose a forecast day and see evening weather alongside its sunrise, sunset, daylight, and solar path. Golden Hour is shown as an approximate 60-minute window before sunset.</p>
+        <p class="fine-print">Weather forecasts do not predict how vivid a sunset will look. Golden Hour is a time-based guide, not a promise of exact photographic conditions or local light.</p>
       </div>
     </section>
 
-    <section class="platform-section maps-section section-wrap" id="maps-reminders" aria-labelledby="maps-title">
+    <section class="platform-section maps-section section-wrap" id="settings" aria-labelledby="maps-title">
       <div class="platform-copy">
-        <p class="eyebrow">Maps and reminders</p>
-        <h2 id="maps-title">Your place.<br>Your way there.</h2>
-        <p>The Web Beta runs in your iPhone browser and can be added to your Home Screen. Place search uses Photon and the preview uses OpenStreetMap. The Mac app can open directions in Apple Maps or Google Maps.</p>
-        <p class="fine-print">Place names you search for are sent to Photon. The web prototype’s map preview uses OpenStreetMap data © OpenStreetMap contributors. Trip duration remains your estimate.</p>
-        <div class="release-detail"><span class="release-detail-icon" aria-hidden="true">◉</span><p><b>Reminders, when you want them</b><br>The Web Beta can request browser notifications for departure and approximate golden hour. Notifications may not arrive if Safari pauses or stops the page.</p></div>
+        <p class="eyebrow">Settings, made clearer</p>
+        <h2 id="maps-title">A place for each<br>part of your day.</h2>
+        <p>Settings groups Home and Location, Notifications, Appearance, and General preferences. You can update your saved home without repeating the welcome setup.</p>
+        <p>Demo mode advances a day in 30 seconds for trying the time-based interface. It does not simulate real weather, routes, or notification delivery.</p>
+        <div class="release-detail"><span class="release-detail-icon" aria-hidden="true">◉</span><p><b>Two focused reminders</b><br>Choose a reminder before departure and a Golden Hour start reminder. Notifications depend on your settings and iOS permission.</p></div>
       </div>
-      <div class="map-card" aria-label="Illustrative map preview with sample place">
-        <div class="map-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="map-label map-label-one">PARK</span><span class="map-label map-label-two">RIVER WALK</span>
-        <span class="map-pin" aria-hidden="true"><i></i></span>
-        <span class="map-place">Saved destination <small>Sample map preview</small></span>
+      <div class="settings-preview" aria-label="Illustrative grouped settings preview, not a screen capture">
+        <div class="settings-account"><span class="account-avatar" aria-hidden="true">K</span><span><b>Account</b><small>Email sign-in is not available yet</small></span><span class="settings-chevron" aria-hidden="true">›</span></div>
+        <div class="settings-group"><b>Home & Location</b><span>Saved home <small>Change home</small></span></div>
+        <div class="settings-group"><b>Notifications</b><span>Before departure <small>Golden Hour</small></span></div>
+        <div class="settings-group"><b>Appearance</b><span>System · Dynamic sky <small>Motion preferences</small></span></div>
+        <div class="settings-group"><b>General</b><span>Demo mode <small>30 seconds = 1 day</small></span></div>
+        <p class="settings-preview-caption">Illustrative Settings preview · not a screen capture</p>
       </div>
     </section>
 
     <section class="get-section section-wrap" id="get-sunset" aria-labelledby="get-title">
-      <div class="section-heading"><p class="eyebrow">Get SUNSET</p><h2 id="get-title">A little closer<br>to the evening.</h2><p>Open the Web Beta on iPhone and add it to your Home Screen, or download the Mac beta from GitHub Releases.</p></div>
+      <div class="section-heading"><p class="eyebrow">Availability</p><h2 id="get-title">Beta 2 is taking<br>shape.</h2><p>We’ll add an iOS Beta 2 download link after its release and distribution details are confirmed. The previous Web and Mac editions remain separate.</p></div>
       <div class="distribution-grid">
         <article class="distribution-card">
-          <p class="eyebrow">Web · v7</p><h3>SUNSET Web Beta</h3><p data-web-status>Web v7 runs in your browser; it is not an App Store release. On iPhone, open the site in Safari, use Share, then Add to Home Screen.</p>
+          <p class="eyebrow">iOS · Beta 2</p><h3>SUNSET for iPhone</h3><p>The redesigned iOS app is introduced here. Its App Store, TestFlight, or other distribution status has not been confirmed.</p>
+          <span class="button button-primary button-unavailable" aria-disabled="true">Availability to be announced</span>
+        </article>
+        <article class="distribution-card">
+          <p class="eyebrow">Web · Beta 1 / v7</p><h3>SUNSET Web Beta</h3><p data-web-status>Web v7 runs in your browser; it is not an App Store release. On iPhone, open the site in Safari, use Share, then Add to Home Screen.</p>
           <a class="button button-primary button-unavailable" data-link="webBeta" href="#get-sunset" aria-disabled="true">Open Web Beta</a>
         </article>
         <article class="distribution-card">
@@ -140,7 +168,7 @@
     </section>
 
     <section class="github-section section-wrap" id="github" aria-labelledby="github-title">
-      <div><p class="eyebrow">SUNSET on GitHub</p><h2 id="github-title">Keep an eye<br>on the project.</h2><p>Explore the project, browse all releases, and find the latest build on GitHub.</p></div>
+      <div><p class="eyebrow">SUNSET on GitHub</p><h2 id="github-title">Follow the<br>next sunset.</h2><p>Explore the project and browse confirmed Web and Mac releases. iOS Beta 2 availability will be announced when verified.</p></div>
       <div class="github-links">
         <a class="github-link" data-link="repo" href="#github" aria-disabled="true"><span><b>Repository</b><small>Project source and information</small></span><span aria-hidden="true">↗</span></a>
         <a class="github-link" data-link="releases" href="#github" aria-disabled="true"><span><b>GitHub Releases</b><small>All versions and release notes</small></span><span aria-hidden="true">↗</span></a>
@@ -149,7 +177,7 @@
     </section>
   </main>
 
-  <footer class="site-footer section-wrap"><a class="wordmark footer-brand" href="#top">sunset<span>.</span></a><p>Enjoy every sunset.</p><a class="footer-top" href="#top">Back to top ↑</a><small class="photo-credit">Dusk photograph: Pexels · Loaded from the existing prototype image URL.</small></footer>
+  <footer class="site-footer section-wrap"><a class="wordmark footer-brand" href="#top">sunset<span>.</span></a><p>Make it home before the sun goes down.</p><a class="creator-link" href="https://www.instagram.com/kotaku_developer/" target="_blank" rel="noopener noreferrer">Made by kotaku · Instagram ↗</a><a class="footer-top" href="#top">Back to top ↑</a><small class="photo-credit">Dusk photograph: Pexels · Loaded from the existing prototype image URL.</small></footer>
   <div class="config-notice" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
