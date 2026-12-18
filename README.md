@@ -5,8 +5,9 @@ A small sunset and return-planning companion for iPhone browsers and Mac. The iP
 ## Try the Web Beta
 
 After GitHub Pages is enabled, open `https://<owner>.github.io/<repository>/app/` on iPhone in Safari. Tap **Share → Add to Home Screen**. This is not an App Store release. The web app needs HTTPS for geolocation and browser notifications.
+Since this app is still in beta 1, we do not recommend downloading it.
 
-## Mac Beta 1
+## Mac Beta 1（Not recommended)
 
 Release asset: `SUNSET-Mac-Beta-1.zip` (also staged in `downloads/` for the first release).
 
@@ -17,10 +18,13 @@ Release asset: `SUNSET-Mac-Beta-1.zip` (also staged in `downloads/` for the firs
 - Notarization: not notarized
 
 The app is a beta. It may be blocked or warn at first launch because it has no Developer ID signature and has not been notarized. No Gatekeeper bypass instruction is provided here. A future public distribution should use Developer ID signing and notarization.
+Since this app is still in beta 1, we do not recommend downloading it.
 
 ## Configure links
 
 `config.js` contains the confirmed HTTPS URLs for the Web Beta, repository, Mac releases, latest release, and Mac ZIP. Update those values if the published URLs or release asset change. The site keeps links disabled when a destination is missing or still a placeholder.
+
+## 以下は自分のため
 
 ## GitHub Pages
 
