@@ -61,10 +61,10 @@
   });
 
   const webStatus = document.querySelector('[data-web-status]');
-  if (webBetaUrl) webStatus.textContent = 'Web v7 is live. Opens in your browser; this is separate from an App Store release.';
+  if (webStatus && webBetaUrl) webStatus.textContent = 'Web v7 is live. Opens in your browser; this is separate from an App Store release.';
   const macStatus = document.querySelector('[data-mac-status]');
-  if (macDownloadReady) macStatus.textContent = `Release and download verified. ${packageFormat} · ${compatibility}`;
-  else if (releasesUrl) macStatus.textContent = 'GitHub Releases link is configured. Download stays unavailable until a release file, format, and macOS compatibility are confirmed.';
+  if (macStatus && macDownloadReady) macStatus.textContent = `Release and download verified. ${packageFormat} · ${compatibility}`;
+  else if (macStatus && releasesUrl) macStatus.textContent = 'GitHub Releases link is configured. Download stays unavailable until a release file, format, and macOS compatibility are confirmed.';
 
   const releaseDetails = [];
   if (packageFormat) releaseDetails.push(`Format: ${packageFormat}.`);

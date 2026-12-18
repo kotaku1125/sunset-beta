@@ -177,7 +177,7 @@ h1 em { color: #f0c1a4; font-style: normal; }
 .map-place small { display: block; margin-top: 4px; color: rgba(255,255,255,.72); font-size: 9px; font-weight: 400; }
 .get-section { padding-top: 100px; padding-bottom: 105px; border-top: 1px solid var(--line); }
 .get-section .section-heading { margin-bottom: 35px; }
-.distribution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.distribution-grid { display: grid; grid-template-columns: minmax(0, 640px); justify-content: center; gap: 14px; }
 .distribution-card { padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(140deg, rgba(229,235,245,.1), rgba(229,235,245,.045)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
 .distribution-card .eyebrow { margin-bottom: 13px; font-size: 9px; }
 .distribution-card h3 { margin-bottom: 9px; font-size: 17px; font-weight: 550; }
@@ -322,7 +322,6 @@ h1 em { color: #f0c1a4; font-style: normal; }
 @media (max-width: 900px) {
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature-card { min-height: 220px; }
-  .distribution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
   .feature-grid { grid-template-columns: 1fr; }
