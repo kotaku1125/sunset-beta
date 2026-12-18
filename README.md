@@ -1,14 +1,17 @@
 # sunset. Beta 1
 
+Sunsetは夕日を楽しむことと日没前に安全に家に帰ることの2つの目的で開発されている。
 A small sunset and return-planning companion for iPhone browsers and Mac. The iPhone edition is distributed as a Web Beta that can be added to the Home Screen from Safari. The Mac edition is distributed from GitHub Releases.
 
 ## Try the Web Beta
 
+Webベータはデザインや機能が古いままなので、iOSバージョンがリリースされるのを待つのをおすすめする。
 After GitHub Pages is enabled, open `https://<owner>.github.io/<repository>/app/` on iPhone in Safari. Tap **Share → Add to Home Screen**. This is not an App Store release. The web app needs HTTPS for geolocation and browser notifications.
 Since this app is still in beta 1, we do not recommend downloading it.
 
 ## Mac Beta 1（Not recommended)
 
+Macを普通に使っている人は多分開くのに苦労すると思う。
 Release asset: `SUNSET-Mac-Beta-1.zip` (also staged in `downloads/` for the first release).
 
 - Version/build: 1.0 (1)
